@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shamba Sokoni</title>
+<title>Kilimo Connect</title>
 <style>
 :root { --green:#2e7d32; --dark:#1b5e20; --leaf:#66bb6a; --cream:#fbf8f1; --earth:#8d6e63; --sun:#f9a825; --light:#e8f5e9; }
 * { box-sizing:border-box; }
@@ -97,6 +97,7 @@ header { view-transition-name:site-header; }
 @keyframes vt-in { from { opacity:0; transform:translateY(36px); } }
 @media (prefers-reduced-motion:reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation:none !important; } }
 
+
 /* ---------- Stock assistant ---------- */
 .ai-fab{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:8px;background:var(--forest);color:#fff;border:0;border-radius:999px;padding:13px 20px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:background .2s}
 .ai-fab:hover{background:var(--dark)}
@@ -140,6 +141,10 @@ header { view-transition-name:site-header; }
 .ai-head>div:last-child{display:flex;align-items:center;flex:none}
 .ai-head>div:first-child{min-width:0}
 @media (prefers-reduced-motion:reduce){.ai-panel,.ai-fab,.ai-msg,.ai-chips button,.ai-typing i{animation:none !important}}
+.ai-chips button:nth-child(5){animation-delay:.2s}
+.ai-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.ai-chips button{flex:none;white-space:nowrap}
+.ai-note{padding:0 14px 10px;background:#fff;font-size:11.5px;line-height:1.35;color:#7a857a}
 @media (max-width:520px){.ai-fab span{display:none}.ai-fab{padding:14px}.ai-panel{right:12px;bottom:12px;height:calc(100vh - 24px)}}
 
 /* Phones */
@@ -211,7 +216,7 @@ label { display:block; margin-top:14px; font-weight:600; font-size:14px; color:#
 
 <header>
   <div class="brand">
-    <svg class="logo" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="Shamba Sokoni logo">
+    <svg class="logo" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="Kilimo Connect logo">
       <circle cx="20" cy="20" r="20" fill="#fff"/>
       <circle cx="20" cy="20" r="17" fill="#2e7d32"/>
       <path d="M20 31 V18" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
@@ -219,7 +224,7 @@ label { display:block; margin-top:14px; font-weight:600; font-size:14px; color:#
       <path d="M20 18 C20 12 24 8 31 8 C31 14 27 18 20 18 Z" fill="#fff"/>
       <path d="M13 31 H27" stroke="#f9a825" stroke-width="2.4" stroke-linecap="round"/>
     </svg>
-    <span class="brand-name">Shamba Sokoni</span>
+    <span class="brand-name">Kilimo Connect</span>
   </div>
   <nav class="nav">
     <button id="tabBuy" class="active" type="button">Home</button>
@@ -344,14 +349,15 @@ label { display:block; margin-top:14px; font-weight:600; font-size:14px; color:#
   </div>
 </div>
 
+
 <!-- STOCK ASSISTANT -->
-<button id="aiFab" class="ai-fab" type="button" aria-label="Shamba-sokoni-AI">
+<button id="aiFab" class="ai-fab" type="button" aria-label="Open Kilimo Advisor">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>
-  <span>shamba-sokoni-ai</span>
+  <span>Ask the advisor</span>
 </button>
-<div id="aiPanel" class="ai-panel hidden" role="dialog" aria-label="Stock assistant">
+<div id="aiPanel" class="ai-panel hidden" role="dialog" aria-label="Kilimo Advisor">
   <div class="ai-head">
-    <div><b>Shamba assistant</b><span>shamba-sokoni-ai, prices and availability</span></div>
+    <div><b>Kilimo Advisor</b><span>Farm advice, stock and prices</span></div>
     <div><button id="aiLang" type="button">Kiswahili</button><button id="aiClose" type="button" aria-label="Close">&times;</button></div>
   </div>
   <div id="aiLog" class="ai-log"></div>
@@ -360,6 +366,7 @@ label { display:block; margin-top:14px; font-weight:600; font-size:14px; color:#
     <input id="aiInput" type="text" placeholder="Type your question...">
     <button type="submit">Send</button>
   </form>
+  <div id="aiNote" class="ai-note"></div>
 </div>
 
 <!-- CUSTOM MESSAGE BOX -->
@@ -488,6 +495,7 @@ label { display:block; margin-top:14px; font-weight:600; font-size:14px; color:#
 
   // ---------- Tabs ----------
   function refreshSell(){
+    window.sokoniMe = me;
     $('signPrompt').classList.toggle('hidden', !!me);
     $('dash').classList.toggle('hidden', !me);
     if(me){ renderMine(); renderOrders(); }
@@ -682,15 +690,17 @@ label { display:block; margin-top:14px; font-weight:600; font-size:14px; color:#
 </script>
 
 <script>
-/* ===== Shamba assistant: reads the same saved stock as the site. =====
-   Rule-based answers work offline and cannot crash a demo. The AI model plugs into
-   askModel() later; if it is empty or fails, the rules answer instead.
-   The same answer() logic can be reused by the SMS / voice server later. */
+/* ===== Kilimo Advisor: stock answers + farming advice. =====
+   Stock questions are answered from the same saved stock as the site.
+   Advice questions go to the AI model (via the Worker). If the AI is unreachable, built-in
+   farm tips and rules answer instead, so the demo never crashes.
+   The same answer logic can be reused by the SMS / voice server later. */
 (function(){
   var KEY = 'sokoni_v1';
   var HUMAN = '0700 000 000';
   var AI = { enabled:true, endpoint:'https://shamba-sokoni-ai.agoma7arnold.workers.dev/' };
   var lang = 'en';
+  var hist = [];   /* last few turns, sent to the AI so it can follow the conversation */
 
   var ALIASES = {
     'Maize':['maize','mahindi','corn'],
@@ -704,14 +714,47 @@ label { display:block; margin-top:14px; font-weight:600; font-size:14px; color:#
   };
   var SW = {'Maize':'Mahindi','Tomatoes':'Nyanya','Beans':'Maharagwe','Kale (sukuma wiki)':'Sukuma wiki','Potatoes':'Viazi','Onions':'Vitunguu','Milk':'Maziwa','Eggs':'Mayai'};
 
-  var SWM = ['kuna','una','mna','mnayo','bei','gani','ngapi','kiasi','idadi','lini','itarudi','zitarudi','imeisha','zimeisha','nataka','ninataka','ninahitaji','naomba','habari','hujambo','mambo','asante','shukrani','tafadhali','samahani','sawa','nini','kipo','zipo','bidhaa','orodha','vyote','mahindi','nyanya','viazi','vitunguu','kitunguu','maziwa','mayai','maharagwe','maharage','sukuma','ongea','mtu','msaada','pesa','shilingi','kwaheri','karibu','niko','nina','hitaji','tena','sana','yako','yenu','kwa','za','ya','wapi','nipate','ninaweza','unaweza','tarehe'];
-  var ENM = ['the','is','are','do','does','you','have','has','how','much','many','when','what','which','where','back','stock','please','thanks','thank','hello','hi','hey','talk','person','available','price','cost','sell','want','need','can','i','your','of','in','will','be','me','to','for','any','some'];
+  var SWM = ['kuna','una','mna','mnayo','bei','gani','ngapi','kiasi','idadi','lini','itarudi','zitarudi','imeisha','zimeisha','nataka','ninataka','ninahitaji','naomba','habari','hujambo','mambo','asante','shukrani','tafadhali','samahani','sawa','nini','kipo','zipo','bidhaa','orodha','vyote','mahindi','nyanya','viazi','vitunguu','kitunguu','maziwa','mayai','maharagwe','maharage','sukuma','ongea','mtu','msaada','pesa','shilingi','kwaheri','karibu','niko','nina','hitaji','tena','sana','yako','yenu','kwa','za','ya','wapi','nipate','ninaweza','unaweza','tarehe','nihifadhije','yapandwe','madoa','zina','jinsi','mbolea','wadudu','ugonjwa','magonjwa','panda','kupanda','mavuno','mvua','msimu','kwanini','hifadhi','kuhifadhi','kausha','udongo','ushauri','chawa','kiwele','chanjo','faida','hasara','kuoza'];
+  var ENM = ['the','is','are','do','does','you','have','has','how','much','many','when','what','which','where','back','stock','please','thanks','thank','hello','hi','hey','talk','person','available','price','cost','sell','want','need','can','i','your','of','in','will','be','me','to','for','any','some','my','best','time','plant','grow','store','leaves','should','use','get','why','spots','have'];
   var HUMANW = ['person','human','agent','someone','staff','support','representative','operator','mtu','binadamu','msaada','ongea','talk to','speak to','call me','piga simu'];
 
+  /* words that mean the buyer or farmer wants farming advice, not a stock answer */
+  var ADVICE = ['plant','planting','grow','growing','harvest','harvesting','fertilizer','fertiliser','manure','compost','pest','pests','disease','diseases','spots','spotted','blight','yellow','yellowing','wilting','wilt','rot','rotting','store','storage','preserve','drying','dry','soil','rain','rains','season','yield','improve','tips','tip','advice','advise','how do i','how to','how can i','why','spray','weevil','weevils','aphids','mastitis','vaccine','vaccinate','feed','feeding','irrigation','irrigate','organic','profit','increase','reduce','losses','spoil','spoilage','best time','should i',
+    'panda','kupanda','yapandwe','mbolea','wadudu','ugonjwa','magonjwa','madoa','hifadhi','kuhifadhi','nihifadhije','kausha','udongo','mvua','msimu','mavuno','ushauri','jinsi','kwa nini','kwanini','nyunyiza','chawa','kiwele','chanjo','lisha','faida','ongeza','punguza','hasara','kuoza'];
+
+  /* offline farm tips, used only when the AI cannot be reached */
+  var KB = {
+    'Maize':{
+      en:'Dry the grain well (about 13% moisture or less) before storing, and keep it in clean, airtight or hermetic bags to stop weevils. Plant when the rains start, and rotate with beans to keep the soil healthy.',
+      sw:'Kausha nafaka vizuri (unyevu usizidi asilimia 13 hivi) kabla ya kuhifadhi, na uihifadhi kwenye magunia safi yasiyopitisha hewa ili kuzuia wadudu. Panda mvua zinapoanza, na ubadilishane na maharagwe ili kuweka udongo wenye afya.'},
+    'Tomatoes':{
+      en:'Stake the plants, water at the base instead of over the leaves, and remove spotted leaves early to slow blight. Do not plant where tomatoes, potatoes or peppers grew last season. Pick when they start to colour and keep them cool and shaded.',
+      sw:'Funga nyanya kwa vijiti, mwagilia chini badala ya juu ya majani, na ondoa majani yenye madoa mapema ili kupunguza ugonjwa wa baka. Usipande pale ambapo nyanya, viazi au pilipili zilikuwa msimu uliopita. Chuma zinapoanza kubadilika rangi na uzihifadhi mahali penye ubaridi na kivuli.'},
+    'Beans':{
+      en:'Plant when the rains start, in well-drained soil, and rotate with cereals such as maize. Remove diseased plants early, and dry the pods well before storing to prevent bean weevils.',
+      sw:'Panda mvua zinapoanza kwenye udongo usiotuamisha maji, na ubadilishane na nafaka kama mahindi. Ondoa mimea yenye magonjwa mapema, na ukaushe maganda vizuri kabla ya kuhifadhi ili kuzuia wadudu.'},
+    'Kale (sukuma wiki)':{
+      en:'Harvest the outer leaves regularly so the plant keeps producing. Check under the leaves for aphids; wash them off or use soapy water before stronger measures, and ask your agrovet if it gets worse. Sell fresh, on the same day if you can.',
+      sw:'Vuna majani ya nje mara kwa mara ili mmea uendelee kutoa. Angalia chini ya majani kama kuna chawa wa mimea; osha au nyunyiza maji yenye sabuni kabla ya hatua kali, na muulize muuzaji wa pembejeo (agrovet) hali ikizidi. Uza ikiwa mbichi siku hiyo hiyo inapowezekana.'},
+    'Potatoes':{
+      en:'Use clean, certified seed, plant in ridges, and earth up as the plants grow. Watch for blight in cool, wet weather. Let harvested tubers cure in the shade, then store them cool, dark and ventilated.',
+      sw:'Tumia mbegu safi zilizothibitishwa, panda kwenye tuta, na uongeze udongo mimea inapokua. Angalia baka (blight) wakati wa baridi na unyevu. Acha viazi vilivyovunwa vikauke kivulini kisha uvihifadhi mahali penye ubaridi, giza na hewa.'},
+    'Onions':{
+      en:'Stop watering when the tops fall over, then cure the bulbs in a shaded, airy place for a couple of weeks before storing. Store them dry and ventilated so they do not rot.',
+      sw:'Acha kumwagilia vilele vinapoanguka, kisha kausha vitunguu mahali penye kivuli na hewa kwa wiki kadhaa kabla ya kuhifadhi. Hifadhi vikiwa vikavu na penye hewa ili visioze.'},
+    'Milk':{
+      en:'Keep the milking area and containers very clean, cool the milk quickly, and deliver it soon after milking. If an udder is swollen or hot, or the milk looks abnormal, call a vet.',
+      sw:'Weka mahali pa kukamulia na vyombo katika usafi wa hali ya juu, poza maziwa haraka, na uyapeleke mara baada ya kukamua. Kiwele kikivimba au kuwa moto, au maziwa yakionekana si ya kawaida, mwite daktari wa mifugo.'},
+    'Eggs':{
+      en:'Collect eggs at least twice a day, keep them somewhere cool and clean, and sell the older ones first. For sick or dying birds, ask a vet or your extension officer about vaccination and treatment.',
+      sw:'Okota mayai angalau mara mbili kwa siku, yahifadhi mahali safi penye ubaridi, na uuze ya zamani kwanza. Ndege wakiwa wagonjwa, muulize daktari wa mifugo au afisa ugani kuhusu chanjo na matibabu.'}
+  };
+
   var T = {
-    en:{ hi:'Hello! I can tell you what is in stock, the price, and when sold-out items return. Try asking about maize, tomatoes or milk.',
+    en:{ hi:'Hello! I am the Kilimo Advisor. Ask me about stock and prices, or for farming advice on planting, pests, storage and selling.',
       ph:'Type your question...', lang:'Kiswahili',
-      chips:['What is in stock?','Do you have maize?','Price of tomatoes','Talk to a person'],
+      note:'General guidance only. For serious crop or animal problems, ask your extension officer or a vet.',
+      chips:['What is in stock?','How do I store maize?','Tomato leaves have spots','When to plant beans?','Talk to a person'],
       none:function(n){return 'Sorry, we do not have any '+n+' listed right now.';},
       inS:function(n,q,u,pr,sh,loc){return n+': '+q+' '+u+' in stock at KES '+pr+' per '+u+' from '+sh+', '+loc+'.';},
       outS:function(n,sh,d){return n+' from '+sh+': sold out'+(d?'. Expected back on '+d+'.':'. No return date yet.');},
@@ -719,13 +762,17 @@ label { display:block; margin-top:14px; font-weight:600; font-size:14px; color:#
       qty:function(n,q,u,sh){return 'We have '+q+' '+u+' of '+n+' in stock from '+sh+'.';},
       listH:'Available now:', listE:'Nothing is in stock at the moment.',
       human:'Of course. Please call '+HUMAN+' and a real person will help you. You can also tap Order on any product.',
-      ask:'I can help with stock, prices and when sold-out items return. Which product are you asking about?',
+      ask:'I can help with stock, prices and farming advice. What would you like to know?',
       unk:'I could not find that product. Try: maize, tomatoes, beans, kale, potatoes, onions, milk or eggs, or ask "What is in stock?"',
-      thanks:'You are welcome! Ask me anything about stock or prices.', bye:'Goodbye! Come back anytime.',
+      thanks:'You are welcome! Ask me anything about stock, prices or farming.', bye:'Goodbye! Come back anytime.',
+      ext:'For your area, ask your local extension officer.',
+      seasons:'In most of Kenya, planting follows the long rains (about March to May) and the short rains (about October to December). The exact dates depend on your area, so check with your county agriculture office.',
+      adviceOff:'I can give detailed farm advice when I am online. For now, ask about maize, tomatoes, beans, kale, potatoes, onions, milk or eggs, or check with your local extension officer.',
       err:'Sorry, something went wrong. Please call '+HUMAN+' for help.' },
-    sw:{ hi:'Habari! Naweza kukuambia bidhaa zilizopo, bei, na lini bidhaa zilizoisha zitarudi. Jaribu kuuliza kuhusu mahindi, nyanya au maziwa.',
+    sw:{ hi:'Habari! Mimi ni Mshauri wa Kilimo. Niulize kuhusu bidhaa na bei, au ushauri wa kilimo kuhusu kupanda, wadudu, kuhifadhi na kuuza.',
       ph:'Andika swali lako...', lang:'English',
-      chips:['Nini kipo?','Una mahindi?','Bei ya nyanya','Ongea na mtu'],
+      note:'Ushauri wa jumla tu. Kwa matatizo makubwa ya mazao au mifugo, muulize afisa ugani au daktari wa mifugo.',
+      chips:['Nini kipo?','Nihifadhije mahindi?','Nyanya zina madoa','Maharagwe yapandwe lini?','Ongea na mtu'],
       none:function(n){return 'Samahani, hatuna '+n+' kwa sasa.';},
       inS:function(n,q,u,pr,sh,loc){return n+': '+q+' '+u+' zipo, bei KES '+pr+' kwa '+u+', kutoka '+sh+', '+loc+'.';},
       outS:function(n,sh,d){return n+' kutoka '+sh+': zimeisha'+(d?'. Zitarudi tarehe '+d+'.':'. Bado hakuna tarehe ya kurudi.');},
@@ -733,9 +780,12 @@ label { display:block; margin-top:14px; font-weight:600; font-size:14px; color:#
       qty:function(n,q,u,sh){return 'Tunazo '+q+' '+u+' za '+n+' kutoka '+sh+'.';},
       listH:'Zilizopo sasa:', listE:'Hakuna bidhaa iliyopo kwa sasa.',
       human:'Sawa. Tafadhali piga simu '+HUMAN+' na mtu atakusaidia. Unaweza pia kubonyeza Order kwenye bidhaa yoyote.',
-      ask:'Naweza kusaidia na bidhaa, bei na lini bidhaa zilizoisha zitarudi. Unauliza kuhusu bidhaa gani?',
+      ask:'Naweza kusaidia na bidhaa, bei na ushauri wa kilimo. Ungependa kujua nini?',
       unk:'Sijapata bidhaa hiyo. Jaribu: mahindi, nyanya, maharagwe, sukuma wiki, viazi, vitunguu, maziwa au mayai, au uliza "Nini kipo?"',
-      thanks:'Karibu! Uliza chochote kuhusu bidhaa au bei.', bye:'Kwaheri! Karibu tena.',
+      thanks:'Karibu! Uliza chochote kuhusu bidhaa, bei au kilimo.', bye:'Kwaheri! Karibu tena.',
+      ext:'Kwa eneo lako, muulize afisa ugani wa karibu.',
+      seasons:'Sehemu nyingi za Kenya hupanda mvua za masika (takriban Machi hadi Mei) na mvua za vuli (takriban Oktoba hadi Desemba). Tarehe kamili hutegemea eneo lako, kwa hivyo uliza ofisi ya kilimo ya kaunti yako.',
+      adviceOff:'Naweza kutoa ushauri wa kina wa kilimo ninapokuwa mtandaoni. Kwa sasa, uliza kuhusu mahindi, nyanya, maharagwe, sukuma wiki, viazi, vitunguu, maziwa au mayai, au muulize afisa ugani wa karibu.',
       err:'Samahani, kuna hitilafu. Tafadhali piga simu '+HUMAN+' kwa msaada.' }
   };
 
@@ -802,6 +852,7 @@ label { display:block; margin-top:14px; font-weight:600; font-size:14px; color:#
     if(e>s) return 'en';
     return lang;
   }
+  function isAdvice(q){ return has(norm(q), ADVICE); }
 
   /* ---------- the answers ---------- */
   function answer(q,L){
@@ -839,25 +890,41 @@ label { display:block; margin-top:14px; font-weight:600; font-size:14px; color:#
     return s.ask;
   }
 
-  /* AI model - if it fails / offline, returns null and the rule answer above is used */
-  function askModel(q,L){
+  /* offline farm advice: built-in tips for our crops, or the general planting seasons */
+  function adviceOffline(q,L){
+    var s = T[L], n = norm(q), crop = findCrop(q);
+    if(crop && KB[crop]) return KB[crop][L]+'\n'+s.ext;
+    if(has(n,['plant','planting','season','rains','panda','kupanda','yapandwe','msimu','mvua'])) return s.seasons;
+    return s.adviceOff;
+  }
+
+  /* ---------- the AI model ---------- */
+  function askModel(q,L,advice){
     if(!AI.enabled || !AI.endpoint || typeof fetch!=='function') return Promise.resolve(null);
     var ctrl = (typeof AbortController!=='undefined') ? new AbortController() : null;
-    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 10000);
-    var db = load();
-    var context = db.products.map(function(p){
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, advice ? 16000 : 11000);
+    var db = load(), me = window.sokoniMe || null, farm = '';
+    function line(p){
       var f = farmerOf(db,p);
       return 'Product: '+p.name+' | Qty: '+p.qty+' '+p.unit+' | Price: KES '+p.price+' | Farmer: '+f.shop+' | Location: '+f.loc+' | Back on: '+(p.date||'Not specified');
-    }).join('\n');
+    }
+    var context = db.products.map(line).join('\n');
+    if(me) farm = db.products.filter(function(p){ return p.fp===me.phone; }).map(line).join('\n');
+    var payload = { message:q, context:context, lang:L, role:(me?'farmer':'buyer'), farm:farm, history:hist.slice(-6) };
     return fetch(AI.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({message:q, context:context}),signal:ctrl?ctrl.signal:undefined})
-      .then(function(r){ clearTimeout(timer); return r.json().then(function(j){ return r.ok && j.answer ? String(j.answer) : null; }); })
+        body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){ clearTimeout(timer); return r.json().then(function(j){ return r.ok && j && j.answer ? String(j.answer) : null; }); })
       .catch(function(){ clearTimeout(timer); return null; });
+  }
+  function remember(q,a){
+    hist.push({role:'user',text:String(q).slice(0,300)});
+    hist.push({role:'assistant',text:String(a).slice(0,300)});
+    if(hist.length>10) hist = hist.slice(-10);
   }
 
   /* ---------- the chat window ---------- */
   var $ = function(id){ return document.getElementById(id); };
-  var panel=$('aiPanel'), fab=$('aiFab'), log=$('aiLog'), input=$('aiInput'), chips=$('aiChips'), form=$('aiForm');
+  var panel=$('aiPanel'), fab=$('aiFab'), log=$('aiLog'), input=$('aiInput'), chips=$('aiChips'), form=$('aiForm'), note=$('aiNote');
   if(!panel||!fab||!log||!input||!form) return;
 
   var sid = 0, lastQ = '', lastT = 0, chain = Promise.resolve(), closeTimer = null;
@@ -879,22 +946,24 @@ label { display:block; margin-top:14px; font-weight:600; font-size:14px; color:#
     });
   }
   function reset(){
-    sid++; log.innerHTML = ''; add(T[lang].hi,'bot'); drawChips();
+    sid++; hist = []; log.innerHTML = ''; add(T[lang].hi,'bot'); drawChips();
     input.placeholder = T[lang].ph; $('aiLang').textContent = T[lang].lang;
+    if(note) note.textContent = T[lang].note;
   }
 
   function respond(q){
-    var my = sid, L = detect(q), reply;
-    try { reply = answer(q,L); } catch(e){ reply = T[L].err; }
+    var my = sid, L = detect(q), advice = isAdvice(q), reply;
+    try { reply = advice ? adviceOffline(q,L) : answer(q,L); } catch(e){ reply = T[L].err; }
+    var skipAI = (!advice && reply === T[L].human);     /* keep the support number in the hand-over message */
     var dots = typing(), started = Date.now();
-    var minWait = 550 + Math.min(reply.length*6, 600);
-    return askModel(q,L).then(function(m){ return m || reply; }, function(){ return reply; })
+    var minWait = 550 + Math.min(reply.length*4, 700);
+    return (skipAI ? Promise.resolve(null) : askModel(q,L,advice)).then(function(m){ return m || reply; }, function(){ return reply; })
       .then(function(text){
         var wait = Math.max(0, minWait-(Date.now()-started));
         return new Promise(function(res){
           setTimeout(function(){
             if(dots.parentNode) dots.parentNode.removeChild(dots);
-            if(my===sid) add(text,'bot');
+            if(my===sid){ add(text,'bot'); remember(q,text); }
             res();
           }, wait);
         });
