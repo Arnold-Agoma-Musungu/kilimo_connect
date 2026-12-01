@@ -97,7 +97,6 @@ header { view-transition-name:site-header; }
 @keyframes vt-in { from { opacity:0; transform:translateY(36px); } }
 @media (prefers-reduced-motion:reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation:none !important; } }
 
-
 /* ---------- Stock assistant ---------- */
 .ai-fab{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:8px;background:var(--forest);color:#fff;border:0;border-radius:999px;padding:13px 20px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:background .2s}
 .ai-fab:hover{background:var(--dark)}
@@ -344,7 +343,6 @@ label { display:block; margin-top:14px; font-weight:600; font-size:14px; color:#
     </div>
   </div>
 </div>
-
 
 <!-- STOCK ASSISTANT -->
 <button id="aiFab" class="ai-fab" type="button" aria-label="Open stock assistant">
@@ -690,9 +688,9 @@ label { display:block; margin-top:14px; font-weight:600; font-size:14px; color:#
    The same answer() logic can be reused by the SMS / voice server later. */
 (function(){
   var KEY = 'sokoni_v1';
-  var HUMAN = '0700 000 000';              /* change to the real support number */
-  var AI = { enabled:false, endpoint:'' };   /* later: enabled:true and a server address (never put a secret key in this file) */
-  var lang = 'en';                           /* menu language; each reply follows the language the buyer writes in */
+  var HUMAN = '0700 000 000';
+  var AI = { enabled:true, endpoint:'https://shamba-sokoni-ai.agoma7arnold.workers.dev/' };
+  var lang = 'en';
 
   var ALIASES = {
     'Maize':['maize','mahindi','corn'],
@@ -841,15 +839,19 @@ label { display:block; margin-top:14px; font-weight:600; font-size:14px; color:#
     return s.ask;
   }
 
-  /* Optional AI model. Needs a small server that holds the key. Falls back to rules on any problem. */
+  /* AI model - if it fails / offline, returns null and the rule answer above is used */
   function askModel(q,L){
     if(!AI.enabled || !AI.endpoint || typeof fetch!=='function') return Promise.resolve(null);
     var ctrl = (typeof AbortController!=='undefined') ? new AbortController() : null;
-    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 6000);
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 10000);
+    var db = load();
+    var context = db.products.map(function(p){
+      var f = farmerOf(db,p);
+      return 'Product: '+p.name+' | Qty: '+p.qty+' '+p.unit+' | Price: KES '+p.price+' | Farmer: '+f.shop+' | Location: '+f.loc+' | Back on: '+(p.date||'Not specified');
+    }).join('\n');
     return fetch(AI.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({question:q,lang:L,stock:load().products}),signal:ctrl?ctrl.signal:undefined})
-      .then(function(r){ clearTimeout(timer); return r.ok ? r.json() : null; })
-      .then(function(j){ return j && j.reply ? String(j.reply) : null; })
+        body:JSON.stringify({message:q, context:context}),signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){ clearTimeout(timer); return r.json().then(function(j){ return r.ok && j.answer ? String(j.answer) : null; }); })
       .catch(function(){ clearTimeout(timer); return null; });
   }
 
@@ -900,7 +902,7 @@ label { display:block; margin-top:14px; font-weight:600; font-size:14px; color:#
   }
   function send(q){
     q = (q||'').trim(); if(!q) return;
-    var now = Date.now(); if(q===lastQ && now-lastT<350) return;   /* ignore an accidental double send */
+    var now = Date.now(); if(q===lastQ && now-lastT<350) return;
     lastQ = q; lastT = now;
     add(q,'me'); input.value = '';
     chain = chain.then(function(){ return respond(q); }).catch(function(){});
