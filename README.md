@@ -45,4 +45,4 @@ Built for **AI Build Day (GDG on Campus JKUAT)**. Theme: **AI for Agriculture**.
 3. Click **Farmer Sign In** and use sample farmer **0700000001**. The one-time code appears on screen in demo mode.
 
 ---
-Want to run it yourself? See **SETUP.md**
+
