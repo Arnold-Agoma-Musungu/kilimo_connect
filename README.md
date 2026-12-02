@@ -6,8 +6,8 @@ Kilimo Connect is an AI-powered platform that connects small farmers in Kenya di
 
 Built for **AI Build Day** (GDG on Campus JKUAT). Theme: **AI for Agriculture**.
 
-- Live demo: _add the PrimeCloud link here after deploying_
-- Team: _add team names here_
+- Live demo: __
+- Team: __
 
 ## The problem
 
