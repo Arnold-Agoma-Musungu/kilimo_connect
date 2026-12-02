@@ -32,6 +32,12 @@ Built for **AI Build Day** (GDG on Campus JKUAT). Theme: **AI for Agriculture**.
 - **Knows who is asking:** a signed-in farmer gets advice that takes their own products into account.
 - **Hands over to a person** when asked.
 
+### AI is built into every screen
+- **Ask bar in the hero:** type a question on the home page and the advisor opens and answers.
+- **"Meet the Kilimo Advisor" section** with example questions you can click.
+- **"Ask AI" on every product card:** buyers get storage tips for that crop.
+- **For farmers:** an "Ask AI" button on each of their own products (pricing, storage, reducing losses) and an "Ask AI about my shop" button.
+
 ## How the AI works
 
 ```
@@ -60,7 +66,7 @@ Browser (index.html)  ->  Cloudflare Worker (holds the API key)  ->  Google Gemi
 ## Try it
 
 1. Open `index.html` in a browser (keep the picture file next to it). No install or server needed.
-2. Click **Ask the advisor** (bottom right) and try the quick questions.
+2. Use the **Ask AI** bar at the top of the page, or the **Ask the advisor** button (bottom right), and try the quick questions.
 3. Click **Farmer Sign In** and use a sample farmer, for example **0700000001**. The one-time code appears on screen in demo mode.
 
 The live AI needs an internet connection. Without one, the advisor still answers with its built-in rules and tips.
