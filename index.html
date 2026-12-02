@@ -249,6 +249,75 @@ body:has(#sellView:not(.hidden)) .ai-section{display:none}
 .btn.ghost:hover{background:var(--forest);color:#fff}
 @media (max-width:820px){.hero-ask-wrap{max-width:none}.ai-section{padding:44px 16px}}
 @media (max-width:430px){.hero-ask button{padding:10px 14px}.hero-ask input{font-size:15px}}
+
+/* ================= Farmer dashboard (BI) ================= */
+#dash.bi-shell { --bright:#68b82e; --bd:#e1e7e1; padding:0; overflow:hidden; border:1px solid var(--bd); border-radius:18px; background:#fff; }
+#dash .btn { padding:10px 16px; font-size:14px; border-radius:9px; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+#dash .btn.small { padding:6px 11px; font-size:12.5px; border-radius:7px; margin:0; }
+#dash .btn.alt { background:#fff; color:#24332a; border:1px solid #c9d3ca; }
+#dash .btn.alt:hover { background:#f1f5f2; }
+#dash .btn.danger { background:#fff; color:#b91c1c; border:1px solid #f1c4c4; }
+#dash .btn.danger:hover { background:#fef2f2; }
+#dash .btn.ghost { background:#fff; color:var(--forest); border:1px solid var(--forest); }
+#dash .btn.ghost:hover { background:var(--forest); color:#fff; }
+#dash .btn svg { width:15px; height:15px; flex:none; }
+.bi-topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; padding:20px 24px; border-bottom:1px solid var(--bd,#e1e7e1); background:linear-gradient(180deg,#f7faf7,#fff); }
+.bi-id { display:flex; align-items:center; gap:14px; min-width:0; }
+.bi-avatar { width:50px; height:50px; border-radius:14px; background:var(--forest); color:#fff; display:flex; align-items:center; justify-content:center; font:800 21px Georgia,serif; flex:none; }
+.bi-id h2 { margin:0; font-family:Georgia,"Times New Roman",serif; font-size:clamp(20px,2.6vw,26px); color:var(--forest); line-height:1.15; }
+.bi-sub { margin-top:3px; font-size:13.5px; color:#5d6b63; }
+.bi-toolbar { display:flex; flex-wrap:wrap; gap:8px; }
+.bi-body { padding:20px 24px 28px; display:flex; flex-direction:column; gap:18px; background:#fbfcfb; }
+.bi-kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.bi-kpi { background:#fff; border:1px solid var(--bd,#e1e7e1); border-radius:14px; padding:16px; display:flex; align-items:flex-start; gap:12px; min-width:0; }
+.bi-ico { width:42px; height:42px; border-radius:12px; background:var(--light); color:var(--forest); display:flex; align-items:center; justify-content:center; flex:none; }
+.bi-ico svg { width:20px; height:20px; }
+.bi-kpi.warn .bi-ico { background:#fff3dc; color:#92400e; }
+.bi-kpi.cost .bi-ico { background:#fdeaea; color:#b91c1c; }
+.bi-kpi-lbl { font-size:12.5px; font-weight:600; color:#5d6b63; }
+.bi-kpi-val { font-size:clamp(19px,2vw,24px); font-weight:800; color:#14211a; letter-spacing:-.4px; margin-top:2px; overflow-wrap:anywhere; }
+.bi-kpi-val.loss { color:#b91c1c; }
+.bi-kpi-val.gain { color:#15803d; }
+.bi-trend { margin-top:3px; font-size:12px; font-weight:600; color:#6a786f; }
+.bi-trend.neg { color:#b91c1c; }
+.bi-trend.pos { color:#15803d; }
+.bi-row { display:grid; grid-template-columns:1.55fr 1fr; gap:14px; }
+.bi-row.even { grid-template-columns:1fr 1.55fr; }
+.bi-panel { background:#fff; border:1px solid var(--bd,#e1e7e1); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; min-width:0; }
+.bi-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+.bi-head h3 { margin:0; font-size:15.5px; color:#14211a; }
+.bi-hint { font-size:12.5px; color:#6a786f; }
+.svg-wrap svg { width:100%; height:auto; display:block; }
+.donut-box { display:flex; align-items:center; justify-content:center; gap:18px; flex:1; flex-wrap:wrap; }
+.donut-legend { display:grid; gap:9px; font-size:13px; color:#2b3b30; }
+.donut-legend-row { display:flex; align-items:center; gap:8px; }
+.swatch { width:10px; height:10px; border-radius:3px; flex:none; }
+.bi-ai { border:1px solid #b8dec2; border-left:4px solid var(--forest); background:#f4fbf6; border-radius:12px; padding:14px 16px; }
+.bi-ai-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+.bi-ai-head b { font-size:14px; color:var(--forest); }
+.bi-ai-body { font-size:14px; color:#1f2e24; line-height:1.55; white-space:pre-line; }
+.util-top { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px; }
+.util-top b { font-size:30px; font-weight:800; color:var(--forest); letter-spacing:-.5px; }
+.seg-meter { display:grid; grid-template-columns:repeat(20,1fr); gap:3px; height:22px; }
+.seg-meter i { display:block; background:#dfe8e1; border-radius:2px; }
+.seg-meter i.on-dark { background:var(--forest); }
+.seg-meter i.on-bright { background:var(--bright); }
+.exp-list { display:flex; flex-wrap:wrap; gap:8px; align-content:flex-start; }
+.exp-tag { display:inline-flex; align-items:center; gap:6px; background:#f6f9f6; border:1px solid #d5dfd7; color:#2d3d33; padding:5px 6px 5px 11px; border-radius:999px; font-size:12.5px; }
+.exp-tag button { background:#fff; border:1px solid #f1c4c4; color:#b91c1c; width:20px; height:20px; border-radius:50%; font-weight:700; cursor:pointer; padding:0; line-height:1; }
+.bi-table-wrap { width:100%; overflow-x:auto; border:1px solid var(--bd,#e1e7e1); border-radius:10px; }
+table.bi-table { width:100%; border-collapse:collapse; font-size:13.5px; text-align:left; }
+table.bi-table th { background:#f4f7f5; color:#38493e; font-weight:700; padding:10px 14px; border-bottom:1px solid var(--bd,#e1e7e1); white-space:nowrap; font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+table.bi-table td { padding:12px 14px; border-bottom:1px solid #edf1ee; color:#1c2920; vertical-align:middle; }
+table.bi-table tr:last-child td { border-bottom:0; }
+table.bi-table tbody tr:hover td { background:#fafcfa; }
+.td-actions { display:flex; flex-wrap:wrap; gap:6px; }
+#dash .badge { margin-top:0; padding:4px 10px; border-radius:6px; font-size:12px; }
+.pending-pay { background:#fef3c7; color:#92400e; }
+#dash .empty { margin-top:0; padding:22px; background:#f8faf8; border:1px dashed var(--bd,#e1e7e1); border-radius:10px; }
+.overlay .modal .row.two { align-items:flex-end; }
+@media (max-width:900px){ .bi-kpis{grid-template-columns:repeat(2,1fr);} .bi-row,.bi-row.even{grid-template-columns:1fr;} }
+@media (max-width:560px){ .bi-kpis{grid-template-columns:1fr;} .bi-topbar,.bi-body{padding-left:14px;padding-right:14px;} .bi-toolbar{width:100%;} .bi-toolbar .btn{flex:1 1 calc(50% - 8px);} }
 </style>
 </head>
 <body>
@@ -346,17 +415,79 @@ body:has(#sellView:not(.hidden)) .ai-section{display:none}
       <p>Sign in to manage your shop.</p>
       <button id="signBtn" class="btn" type="button">Farmer sign in</button>
     </div>
-    <div id="dash" class="hidden">
-      <div class="row">
-        <div><h2 id="shopTitle" style="margin:0"></h2><div id="shopSub" class="meta"></div></div>
-        <div style="flex:0"><button id="logoutBtn" class="btn alt small" type="button">Sign out</button></div>
+    <div id="dash" class="bi-shell hidden">
+      <div class="bi-topbar">
+        <div class="bi-id">
+          <span id="shopAvatar" class="bi-avatar">K</span>
+          <div><h2 id="shopTitle"></h2><div id="shopSub" class="bi-sub"></div></div>
+        </div>
+        <div class="bi-toolbar">
+          <button id="addBtn" class="btn" type="button">+ Add product</button>
+          <button id="addExpBtn" class="btn alt" type="button">+ Log expense / loss</button>
+          <button id="aiPnlBtn" class="btn alt" type="button">AI financial brief</button>
+          <button class="btn ghost" type="button" data-ask-q="Give me advice for my shop: what to restock, how to price my products, and how to reduce losses.">Ask AI about my shop</button>
+          <button id="logoutBtn" class="btn alt" type="button">Sign out</button>
+        </div>
       </div>
-      <button id="addBtn" class="btn" type="button" style="margin-top:12px">+ Add product</button>
-      <button class="btn ghost" type="button" style="margin-top:12px;margin-left:8px" data-ask-q="Give me advice for my shop: what to restock, how to price my products, and how to reduce losses.">Ask AI about my shop</button>
-      <h3 class="sect">My products</h3>
-      <div id="myGrid" class="grid"></div>
-      <h3 class="sect">Order requests</h3>
-      <div id="orderList"></div>
+
+      <div class="bi-body">
+        <div class="bi-kpis">
+          <div class="bi-kpi">
+            <span class="bi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+            <div><div class="bi-kpi-lbl">Realized sales (paid)</div><div id="kpiRev" class="bi-kpi-val">KES 0</div><div id="kpiOrdersCount" class="bi-trend">0 paid orders</div></div>
+          </div>
+          <div class="bi-kpi warn">
+            <span class="bi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <div><div class="bi-kpi-lbl">Reserved (unpaid deals)</div><div id="kpiReserved" class="bi-kpi-val">KES 0</div><div id="kpiReservedCount" class="bi-trend">0 awaiting payment</div></div>
+          </div>
+          <div class="bi-kpi cost">
+            <span class="bi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg></span>
+            <div><div class="bi-kpi-lbl">Costs &amp; spoilage</div><div id="kpiCost" class="bi-kpi-val">KES 0</div><div id="kpiCostBreak" class="bi-trend">Inputs + losses</div></div>
+          </div>
+          <div class="bi-kpi">
+            <span class="bi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+            <div><div class="bi-kpi-lbl">Net profit / loss</div><div id="kpiNet" class="bi-kpi-val">KES 0</div><div id="kpiMargin" class="bi-trend">No paid sales yet</div></div>
+          </div>
+        </div>
+
+        <div id="aiPnlBox" class="bi-ai hidden">
+          <div class="bi-ai-head"><b>Kilimo Advisor &mdash; financial &amp; risk analysis</b><button id="aiPnlLangBtn" class="btn small alt" type="button">Kiswahili</button></div>
+          <div id="aiPnlBody" class="bi-ai-body"></div>
+        </div>
+
+        <div class="bi-row">
+          <div class="bi-panel">
+            <div class="bi-head"><h3>Cumulative revenue &amp; profit</h3><span class="bi-hint">Paid transactions only</span></div>
+            <div id="areaChartWrap" class="svg-wrap"></div>
+          </div>
+          <div class="bi-panel">
+            <div class="bi-head"><h3>Where the money goes</h3><span class="bi-hint">Profit vs costs</span></div>
+            <div id="donutWrap" class="donut-box"></div>
+          </div>
+        </div>
+
+        <div class="bi-row even">
+          <div class="bi-panel">
+            <div class="bi-head"><h3>Stock utilization</h3><span id="utilSub" class="bi-hint"></span></div>
+            <div class="util-top"><span class="bi-hint">Listings currently in stock</span><b id="utilPct">0%</b></div>
+            <div id="segMeter" class="seg-meter"></div>
+          </div>
+          <div class="bi-panel">
+            <div class="bi-head"><h3>Expenses &amp; losses</h3><span class="bi-hint">Tap &times; to remove</span></div>
+            <div id="expList" class="exp-list"></div>
+          </div>
+        </div>
+
+        <div class="bi-panel">
+          <div class="bi-head"><h3>Order requests</h3><span id="orderCount" class="bi-hint">0 orders</span></div>
+          <div id="orderTableWrap"></div>
+        </div>
+
+        <div class="bi-panel">
+          <div class="bi-head"><h3>My products &amp; unit margins</h3><span id="prodCount" class="bi-hint">0 items</span></div>
+          <div id="myTableWrap"></div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -397,13 +528,31 @@ body:has(#sellView:not(.hidden)) .ai-section{display:none}
       <div><label>Quantity</label><input id="pQty" type="number" min="0" value="1"></div>
       <div><label>Unit</label><input id="pUnit" value="kg"></div>
     </div>
-    <label>Price per unit (KES)</label>
-    <input id="pPrice" type="number" min="0">
+    <div class="row">
+      <div><label>Selling price / unit (KES)</label><input id="pPrice" type="number" min="0"></div>
+      <div><label>Production cost / unit (KES)</label><input id="pCost" type="number" min="0" placeholder="Optional"></div>
+    </div>
     <label>Back in stock on (only if quantity is 0)</label>
     <input id="pDate" type="date">
     <div class="actions">
       <button id="cancelBtn" class="btn alt" type="button">Cancel</button>
       <button id="saveBtn" class="btn" type="button">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOG EXPENSE / LOSS POPUP -->
+<div id="expOverlay" class="overlay hidden">
+  <div class="modal">
+    <h2>Log farm expense or loss</h2>
+    <p class="meta">Record fertilizer, transport, labor or spoiled produce so your net profit stays accurate.</p>
+    <label>Description</label>
+    <input id="eLabel" type="text" placeholder="e.g. Fertilizer, Transport, Spoiled tomatoes">
+    <label>Amount (KES)</label>
+    <input id="eAmount" type="number" min="1" placeholder="e.g. 1500">
+    <div class="actions">
+      <button id="expCancel" class="btn alt" type="button">Cancel</button>
+      <button id="expSave" class="btn" type="button">Save</button>
     </div>
   </div>
 </div>
@@ -466,40 +615,65 @@ body:has(#sellView:not(.hidden)) .ai-section{display:none}
 <script>
 (function(){
   var CROPS = {
-    'Maize':{unit:'bag (90kg)',price:3500}, 'Tomatoes':{unit:'crate',price:2500},
-    'Beans':{unit:'kg',price:150}, 'Kale (sukuma wiki)':{unit:'bunch',price:20},
-    'Potatoes':{unit:'bag (50kg)',price:2200}, 'Onions':{unit:'kg',price:90},
-    'Milk':{unit:'litre',price:60}, 'Eggs':{unit:'tray',price:450}
+    'Maize':{unit:'bag (90kg)',price:3500,cost:2600}, 'Tomatoes':{unit:'crate',price:2500,cost:1650},
+    'Beans':{unit:'kg',price:150,cost:105}, 'Kale (sukuma wiki)':{unit:'bunch',price:20,cost:11},
+    'Potatoes':{unit:'bag (50kg)',price:2200,cost:1550}, 'Onions':{unit:'kg',price:90,cost:60},
+    'Milk':{unit:'litre',price:60,cost:42}, 'Eggs':{unit:'tray',price:450,cost:340}
   };
-  var KEY = 'sokoni_v1';
+  var KEY = 'sokoni_v2';
+  var AI_ENDPOINT = 'https://shamba-sokoni-ai.agoma7arnold.workers.dev/';
   function seed(){
     return { farmers:[
       {phone:'0700000001',name:'Wanjiru',shop:'Wanjiru Fresh Farm',loc:'Nakuru'},
       {phone:'0700000002',name:'Otieno',shop:'Otieno Greens',loc:'Kisumu'},
       {phone:'0700000003',name:'Chebet',shop:'Chebet Dairy & Grains',loc:'Eldoret'}
     ], products:[
-      {id:1,fp:'0700000001',name:'Maize',qty:40,unit:'bag (90kg)',price:3500,date:''},
-      {id:2,fp:'0700000001',name:'Potatoes',qty:25,unit:'bag (50kg)',price:2200,date:''},
-      {id:3,fp:'0700000002',name:'Tomatoes',qty:0,unit:'crate',price:2500,date:'2026-12-05'},
-      {id:4,fp:'0700000002',name:'Kale (sukuma wiki)',qty:120,unit:'bunch',price:20,date:''},
-      {id:5,fp:'0700000003',name:'Milk',qty:80,unit:'litre',price:60,date:''},
-      {id:6,fp:'0700000003',name:'Eggs',qty:30,unit:'tray',price:450,date:''},
-      {id:7,fp:'0700000003',name:'Beans',qty:200,unit:'kg',price:150,date:''},
-      {id:8,fp:'0700000001',name:'Onions',qty:0,unit:'kg',price:90,date:'2026-12-01'}
-    ], orders:[], nextId:9, nextOrderId:1, last:{shop:'',loc:''} };
+      {id:1,fp:'0700000001',name:'Maize',qty:40,unit:'bag (90kg)',price:3500,cost:2600,date:''},
+      {id:2,fp:'0700000001',name:'Potatoes',qty:25,unit:'bag (50kg)',price:2200,cost:1550,date:''},
+      {id:3,fp:'0700000002',name:'Tomatoes',qty:0,unit:'crate',price:2500,cost:1650,date:'2026-12-05'},
+      {id:4,fp:'0700000002',name:'Kale (sukuma wiki)',qty:120,unit:'bunch',price:20,cost:11,date:''},
+      {id:5,fp:'0700000003',name:'Milk',qty:80,unit:'litre',price:60,cost:42,date:''},
+      {id:6,fp:'0700000003',name:'Eggs',qty:30,unit:'tray',price:450,cost:340,date:''},
+      {id:7,fp:'0700000003',name:'Beans',qty:200,unit:'kg',price:150,cost:105,date:''},
+      {id:8,fp:'0700000001',name:'Onions',qty:0,unit:'kg',price:90,cost:60,date:'2026-12-08'}
+    ], orders:[
+      {id:1,pid:1,fp:'0700000001',product:'Maize',unit:'bag (90kg)',qty:8,price:3500,cost:2600,buyer:'Kamau Traders',phone:'0711223344',status:'completed'},
+      {id:2,pid:2,fp:'0700000001',product:'Potatoes',unit:'bag (50kg)',qty:6,price:2200,cost:1550,buyer:'Njoroge Hotel',phone:'0722334455',status:'completed'},
+      {id:3,pid:1,fp:'0700000001',product:'Maize',unit:'bag (90kg)',qty:3,price:3500,cost:2600,buyer:'Mwangi Posho Mill',phone:'0755667788',status:'accepted'},
+      {id:4,pid:3,fp:'0700000002',product:'Tomatoes',unit:'crate',qty:5,price:2500,cost:1650,buyer:'Achieng Mama Mboga',phone:'0733445566',status:'completed'},
+      {id:5,pid:5,fp:'0700000003',product:'Milk',unit:'litre',qty:60,price:60,cost:42,buyer:'Eldoret Cafe',phone:'0744556677',status:'completed'}
+    ], expenses:[
+      {id:1,fp:'0700000001',label:'DAP Fertilizer & Transport',amount:3400},
+      {id:2,fp:'0700000001',label:'Onion Post-Harvest Spoilage',amount:1200},
+      {id:3,fp:'0700000002',label:'Tomato Crate Spoilage Loss',amount:4800},
+      {id:4,fp:'0700000003',label:'Dairy Feed Supplement',amount:1100}
+    ], nextId:9, nextOrderId:6, nextExpId:5, last:{shop:'',loc:''} };
   }
   var db;
   try { db = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch(e){ db = seed(); }
   if(!db.orders) db.orders = [];
+  if(!db.expenses) db.expenses = [];
   if(!db.nextOrderId) db.nextOrderId = 1;
+  if(!db.nextExpId) db.nextExpId = 1;
   if(!db.last) db.last = {shop:'',loc:''};
+  db.products.forEach(function(p){
+    if(typeof p.cost !== 'number') p.cost = CROPS[p.name] ? CROPS[p.name].cost : Math.round(p.price * 0.7);
+  });
+  db.orders.forEach(function(o){
+    if(typeof o.cost !== 'number'){
+      var pr = db.products.filter(function(x){return x.id==o.pid;})[0];
+      o.cost = pr ? pr.cost : (CROPS[o.product] ? CROPS[o.product].cost : Math.round(o.price * 0.7));
+    }
+  });
   function save(){ localStorage.setItem(KEY, JSON.stringify(db)); }
   save();
 
   var $ = function(id){ return document.getElementById(id); };
   var me = null, editId = null, pendingCode = null, pendingPhone = null, saving = false, orderPid = null, loginStage = 0, dlgCb = null;
+  var pnlLang = 'en';
 
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function fmt(n){ return Math.round(n).toLocaleString(); }
   function prod(id){ return db.products.filter(function(x){return x.id==id;})[0]; }
   function farmerOf(p){ return db.farmers.filter(function(f){return f.phone===p.fp;})[0] || {shop:'Unknown',loc:''}; }
   function validPhone(ph){ return /^(\+?254|0)\d{9}$/.test(ph); }
@@ -569,10 +743,178 @@ body:has(#sellView:not(.hidden)) .ai-section{display:none}
     if(!n){ msg('Missing name','Please enter your name.'); return; }
     if(!validPhone(ph)){ msg('Check phone number','Please enter a valid phone number.'); return; }
     var f = farmerOf(p);
-    db.orders.push({id:db.nextOrderId++, pid:p.id, fp:p.fp, product:p.name, unit:p.unit, qty:q, price:p.price, buyer:n, phone:ph, status:'pending'});
+    db.orders.push({id:db.nextOrderId++, pid:p.id, fp:p.fp, product:p.name, unit:p.unit, qty:q, price:p.price, cost:(typeof p.cost === 'number' ? p.cost : Math.round(p.price * 0.7)), buyer:n, phone:ph, status:'pending'});
     save(); closeOrder();
     msg('Order request sent', f.shop+' will contact '+n+' on '+ph+' to confirm '+q+' '+p.unit+' of '+p.name+'.');
     if(me) renderOrders();
+  };
+
+  // ---------- Farmer finance: numbers, charts, expenses ----------
+  function unitCostOf(o){ return (typeof o.cost === 'number') ? o.cost : Math.round(o.price * 0.7); }
+  function computeFinance(){
+    var mine = db.orders.filter(function(o){ return o.fp === me.phone; });
+    var completed = mine.filter(function(o){ return o.status === 'completed'; });
+    var reserved = mine.filter(function(o){ return o.status === 'accepted'; });
+    var exps = db.expenses.filter(function(e){ return e.fp === me.phone; });
+    var rev = 0, cogs = 0, byCrop = {}, timeline = [];
+    completed.forEach(function(o, idx){
+      var r = o.qty * o.price, c = o.qty * unitCostOf(o);
+      rev += r; cogs += c;
+      timeline.push({ label: o.product + ' #' + (idx+1), cumRev: rev, cumProfit: rev - cogs });
+      if(!byCrop[o.product]) byCrop[o.product] = { rev:0, cost:0, qty:0, unit:o.unit };
+      byCrop[o.product].rev += r; byCrop[o.product].cost += c; byCrop[o.product].qty += o.qty;
+    });
+    var reservedRev = reserved.reduce(function(s, o){ return s + o.qty * o.price; }, 0);
+    var extra = exps.reduce(function(s, e){ return s + e.amount; }, 0);
+    var totalCost = cogs + extra, net = rev - totalCost;
+    return { completed:completed, reserved:reserved, reservedRev:reservedRev, exps:exps, rev:rev, cogs:cogs, extra:extra,
+             totalCost:totalCost, net:net, margin: rev > 0 ? Math.round(net / rev * 100) : 0, byCrop:byCrop, timeline:timeline };
+  }
+
+  function renderAreaChart(s){
+    var wrap = $('areaChartWrap'), pts = s.timeline;
+    if(!pts.length){
+      wrap.innerHTML = '<div class="empty">Mark an accepted order as Paid to plot your revenue and profit curve.</div>';
+      return;
+    }
+    var series = [{ label:'Start', rev:0, prof:0 }].concat(pts.map(function(p){ return { label:p.label, rev:p.cumRev, prof:Math.max(0, p.cumProfit) }; }));
+    var W = 540, H = 215, padL = 52, padR = 24, padT = 32, padB = 30, plotW = W-padL-padR, plotH = H-padT-padB;
+    var maxVal = Math.max(1000, Math.ceil(s.rev / 5000) * 5000);
+    var xs = series.map(function(pt, i){
+      return { x: padL + (series.length === 1 ? plotW/2 : i/(series.length-1)*plotW),
+               yRev: padT + plotH - pt.rev/maxVal*plotH, yProf: padT + plotH - pt.prof/maxVal*plotH, label: pt.label };
+    });
+    function path(key){ return xs.map(function(c,i){ return (i?'L':'M') + c.x.toFixed(1) + ' ' + c[key].toFixed(1); }).join(' '); }
+    var line = path('yRev'), base = padT + plotH;
+    var area = line + ' L ' + xs[xs.length-1].x.toFixed(1) + ' ' + base + ' L ' + xs[0].x.toFixed(1) + ' ' + base + ' Z';
+    var grid = [0, .5, 1].map(function(t){
+      var v = Math.round(maxVal*t), y = padT + plotH - t*plotH;
+      return '<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="#e4ebe5"/><text x="'+(padL-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="10.5" fill="#6b7a70">'+(v>=1000 ? (v/1000)+'k' : v)+'</text>';
+    }).join('');
+    var last = xs[xs.length-1], cw = 104, cx = Math.min(W-cw-4, Math.max(padL, last.x-cw/2)), cy = Math.max(2, last.yRev-26);
+    var dots = xs.map(function(c,i){
+      return '<circle cx="'+c.x.toFixed(1)+'" cy="'+c.yRev.toFixed(1)+'" r="'+(i===xs.length-1?4.5:3)+'" fill="#14472b" stroke="#fff" stroke-width="1.5"/><text x="'+c.x.toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="#5e6d63">'+esc(c.label.length>12 ? c.label.slice(0,11)+'…' : c.label)+'</text>';
+    }).join('');
+    wrap.innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cumulative revenue and profit">'+
+      '<defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#68b82e" stop-opacity=".32"/><stop offset="100%" stop-color="#68b82e" stop-opacity=".03"/></linearGradient></defs>'+
+      grid + '<path d="'+area+'" fill="url(#areaGrad)"/><path d="'+line+'" fill="none" stroke="#14472b" stroke-width="2.4"/>'+
+      '<path d="'+path('yProf')+'" fill="none" stroke="#68b82e" stroke-width="2" stroke-dasharray="4 3"/>'+ dots +
+      '<rect x="'+cx+'" y="'+cy+'" width="'+cw+'" height="19" rx="4" fill="#fff" stroke="#14472b"/>'+
+      '<text x="'+(cx+cw/2)+'" y="'+(cy+13)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14472b">KES '+fmt(s.rev)+'</text></svg>'+
+      '<div class="meta" style="margin-top:6px"><span style="color:#14472b;font-weight:700">&#9644;</span> Revenue &nbsp; <span style="color:#68b82e;font-weight:700">&#9548;</span> Profit</div>';
+  }
+
+  function renderDonutChart(s){
+    var wrap = $('donutWrap'), netPos = Math.max(0, s.net), total = netPos + s.cogs + s.extra;
+    if(total <= 0){ wrap.innerHTML = '<div class="empty" style="width:100%">No paid revenue or expenses logged yet.</div>'; return; }
+    var segs = [ {label:'Net profit', val:netPos, col:'#68b82e'}, {label:'Input cost', val:s.cogs, col:'#14472b'}, {label:'Expenses / loss', val:s.extra, col:'#d97706'} ];
+    var R = 50, C = 2*Math.PI*R, off = 0;
+    var arcs = segs.map(function(g){
+      var len = g.val/total*C;
+      var el = '<circle cx="66" cy="66" r="'+R+'" fill="none" stroke="'+g.col+'" stroke-width="18" stroke-dasharray="'+len.toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 66 66)"/>';
+      off += len; return el;
+    }).join('');
+    var legend = segs.map(function(g){
+      return '<div class="donut-legend-row"><span class="swatch" style="background:'+g.col+'"></span><span>'+g.label+': <b>KES '+fmt(g.val)+'</b> ('+Math.round(g.val/total*100)+'%)</span></div>';
+    }).join('');
+    wrap.innerHTML = '<svg width="132" height="132" viewBox="0 0 132 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Profit and cost split">'+
+      '<circle cx="66" cy="66" r="'+R+'" fill="none" stroke="#e9efe9" stroke-width="18"/>'+ arcs +
+      '<text x="66" y="63" text-anchor="middle" font-size="13" font-weight="800" fill="#14472b">'+s.margin+'%</text>'+
+      '<text x="66" y="77" text-anchor="middle" font-size="9.5" fill="#5e6d63">Margin</text></svg><div class="donut-legend">'+legend+'</div>';
+  }
+
+  function renderUtil(){
+    var mine = db.products.filter(function(p){ return p.fp === me.phone; });
+    var inStock = mine.filter(function(p){ return p.qty > 0; }).length;
+    var pct = mine.length ? Math.round(inStock/mine.length*100) : 0, lit = Math.round(pct/100*20), h = '';
+    $('utilPct').textContent = pct + '%';
+    $('utilSub').textContent = inStock + ' of ' + mine.length + ' listings active';
+    for(var i = 0; i < 20; i++) h += '<i class="'+(i < lit ? (i < 12 ? 'on-dark' : 'on-bright') : '')+'"></i>';
+    $('segMeter').innerHTML = h;
+  }
+
+  function renderFinance(){
+    if(!me) return;
+    var s = computeFinance();
+    renderUtil();
+    $('kpiRev').textContent = 'KES ' + fmt(s.rev);
+    $('kpiOrdersCount').textContent = s.completed.length + ' paid order' + (s.completed.length === 1 ? '' : 's');
+    $('kpiReserved').textContent = 'KES ' + fmt(s.reservedRev);
+    $('kpiReservedCount').textContent = s.reserved.length + ' deal' + (s.reserved.length === 1 ? '' : 's') + ' awaiting payment';
+    $('kpiCost').textContent = 'KES ' + fmt(s.totalCost);
+    $('kpiCostBreak').textContent = 'Inputs ' + fmt(s.cogs) + ' \u2022 Loss ' + fmt(s.extra);
+    var net = $('kpiNet');
+    net.className = 'bi-kpi-val ' + (s.net < 0 ? 'loss' : (s.net > 0 ? 'gain' : ''));
+    net.textContent = (s.net < 0 ? '-KES ' : 'KES ') + fmt(Math.abs(s.net));
+    var mg = $('kpiMargin');
+    mg.className = 'bi-trend ' + (s.rev > 0 ? (s.net < 0 ? 'neg' : 'pos') : '');
+    mg.textContent = s.rev > 0 ? ('Margin ' + (s.net >= 0 ? '+' : '') + s.margin + '%') : 'No paid sales yet';
+    renderAreaChart(s);
+    renderDonutChart(s);
+    $('expList').innerHTML = s.exps.length ? s.exps.map(function(e){
+      return '<span class="exp-tag">'+esc(e.label)+': <b>KES '+fmt(e.amount)+'</b><button type="button" data-del-exp="'+e.id+'" title="Remove" aria-label="Remove">&times;</button></span>';
+    }).join('') : '<div class="meta">No expenses or losses logged yet.</div>';
+  }
+
+  $('expList').onclick = function(e){
+    var id = e.target.getAttribute('data-del-exp'); if(!id) return;
+    db.expenses = db.expenses.filter(function(x){ return x.id != id; });
+    save(); renderFinance();
+  };
+  $('addExpBtn').onclick = function(){ $('eLabel').value = ''; $('eAmount').value = ''; $('expOverlay').classList.remove('hidden'); };
+  function closeExp(){ $('expOverlay').classList.add('hidden'); }
+  $('expCancel').onclick = closeExp;
+  $('expOverlay').onclick = function(e){ if(e.target === $('expOverlay')) closeExp(); };
+  $('expSave').onclick = function(){
+    var lbl = $('eLabel').value.trim(), amt = parseFloat($('eAmount').value);
+    if(!lbl){ msg('Missing description','Please describe the expense or loss.'); return; }
+    if(isNaN(amt) || amt <= 0){ msg('Check amount','Please enter an amount greater than 0.'); return; }
+    db.expenses.push({ id: db.nextExpId++, fp: me.phone, label: lbl, amount: amt });
+    save(); closeExp(); renderFinance();
+  };
+
+  // ---------- AI financial brief ----------
+  function offlineBrief(s, L){
+    var best = '', bv = -Infinity;
+    Object.keys(s.byCrop).forEach(function(c){ var p = s.byCrop[c].rev - s.byCrop[c].cost; if(p > bv){ bv = p; best = c; } });
+    if(L === 'sw'){
+      var st = s.net >= 0 ? 'unapata faida halisi ya KES ' + fmt(s.net) + ' (' + s.margin + '%)' : 'una hasara ya KES ' + fmt(Math.abs(s.net));
+      var rs = s.reserved.length ? ' Una oda ' + s.reserved.length + ' za KES ' + fmt(s.reservedRev) + ' zinazosubiri malipo.' : '';
+      var tp = best ? 'Zao linaloongoza kwa faida ni ' + best + ' (+KES ' + fmt(bv) + ').' : 'Bado hakuna mauzo yaliyokamilika.';
+      var ls = s.extra > 0 ? 'Gharama za ziada na uharibifu ni KES ' + fmt(s.extra) + ' \u2014 uza mapema au hifadhi mahali penye ubaridi.' : 'Endelea kufuatilia malipo ya oda zilizokubaliwa.';
+      return '\u2022 Hali ya fedha: Kwa sasa ' + st + ' kutokana na mauzo yaliyolipwa ya KES ' + fmt(s.rev) + '.' + rs + '\n\u2022 Mazao: ' + tp + '\n\u2022 Hatua ya kuchukua: ' + ls;
+    }
+    var se = s.net >= 0 ? 'net profit of KES ' + fmt(s.net) + ' (' + s.margin + '% margin)' : 'net loss of KES ' + fmt(Math.abs(s.net));
+    var re = s.reserved.length ? ' You also have KES ' + fmt(s.reservedRev) + ' across ' + s.reserved.length + ' reserved deal(s) awaiting payment.' : '';
+    var te = best ? best + ' is your strongest earner (+KES ' + fmt(bv) + ' gross profit).' : 'No paid orders recorded yet.';
+    var le = s.extra > 0 ? 'Extra expenses and spoilage total KES ' + fmt(s.extra) + ' \u2014 discount perishable stock early to cut spoilage losses.' : 'Follow up on reserved orders to turn them into paid revenue.';
+    return '\u2022 Bottom line: You have a ' + se + ' on KES ' + fmt(s.rev) + ' in paid sales.' + re + '\n\u2022 Crop performance: ' + te + '\n\u2022 Action step: ' + le;
+  }
+  function runBrief(){
+    if(!me) return;
+    var s = computeFinance(), box = $('aiPnlBox'), body = $('aiPnlBody');
+    box.classList.remove('hidden');
+    body.textContent = pnlLang === 'sw' ? 'Inachambua mauzo, oda zinazosubiri malipo, na faida yako...' : 'Analyzing paid sales, pending deals, costs and profit margins...';
+    var fallback = offlineBrief(s, pnlLang);
+    var crops = Object.keys(s.byCrop).map(function(c){ var it = s.byCrop[c]; return c+': '+it.qty+' '+it.unit+' sold, Sales KES '+it.rev+', Cost KES '+it.cost+', Profit KES '+(it.rev-it.cost); }).join('; ') || 'No completed sales yet';
+    var exps = s.exps.map(function(e){ return e.label+' (KES '+e.amount+')'; }).join(', ') || 'None';
+    var prompt = 'Summarize this Kenyan farmer\'s Sales & Profit/Loss statement in ' + (pnlLang === 'sw' ? 'Kiswahili' : 'English') + ' in 3 short, practical bullet points:\n' +
+      'Shop: '+me.shop+' ('+me.loc+')\nRealized Sales (Paid): KES '+s.rev+'\nReserved Orders (Awaiting Payment): KES '+s.reservedRev+' ('+s.reserved.length+' deals)\n' +
+      'Total Costs & Losses: KES '+s.totalCost+' (Production: KES '+s.cogs+', Extra/Spoilage: KES '+s.extra+')\nNet Profit/Loss: KES '+s.net+' ('+s.margin+'% margin)\n' +
+      'By Crop: '+crops+'\nExpenses/Losses: '+exps+'\nInclude: (1) overall profit/loss health and unpaid reserved orders, (2) top crop vs. biggest expense/spoilage leak, and (3) one concrete action to increase profit.';
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 12000);
+    fetch(AI_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ message:prompt, context:crops, lang:pnlLang, role:'farmer', farm:crops, history:[] }), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r){ clearTimeout(timer); return r.json(); })
+    .then(function(j){ body.textContent = (j && j.answer) ? String(j.answer) : fallback; })
+    .catch(function(){ clearTimeout(timer); body.textContent = fallback; });
+  }
+  $('aiPnlBtn').onclick = runBrief;
+  $('aiPnlLangBtn').onclick = function(){
+    pnlLang = pnlLang === 'en' ? 'sw' : 'en';
+    $('aiPnlLangBtn').textContent = pnlLang === 'en' ? 'Kiswahili' : 'English';
+    runBrief();
   };
 
   // ---------- Tabs ----------
@@ -580,7 +922,10 @@ body:has(#sellView:not(.hidden)) .ai-section{display:none}
     window.sokoniMe = me;
     $('signPrompt').classList.toggle('hidden', !!me);
     $('dash').classList.toggle('hidden', !me);
-    if(me){ renderMine(); renderOrders(); }
+    if(me){
+      $('aiPnlBox').classList.add('hidden');
+      renderFinance(); renderMine(); renderOrders();
+    }
   }
   function show(which){
     $('buyView').classList.toggle('hidden', which!=='buy');
@@ -631,37 +976,62 @@ body:has(#sellView:not(.hidden)) .ai-section{display:none}
   };
   $('logoutBtn').onclick = function(){ me = null; refreshSell(); show('buy'); };
 
-  // ---------- Farmer dashboard ----------
+  // ---------- Farmer dashboard tables ----------
   function renderMine(){
     var list = db.products.filter(function(p){return p.fp===me.phone;});
-    $('myGrid').innerHTML = list.length ? list.map(function(p){
-      return '<div class="card"><h3>'+esc(p.name)+'</h3><div class="meta">'+esc(p.qty)+' '+esc(p.unit)+'</div><div class="price">KES '+esc(p.price)+'</div>'+badge(p)+
-        '<br><button class="btn small" data-edit="'+p.id+'" type="button">Edit</button><button class="btn danger small" data-del="'+p.id+'" type="button">Delete</button><button class="btn small ghost" data-ask-q="Give me advice on selling my '+esc(p.name)+': pricing, storage and reducing losses." type="button">Ask AI</button></div>';
-    }).join('') : '<div class="empty">No products yet. Tap Add product.</div>';
     $('shopTitle').textContent = me.shop;
     $('shopSub').textContent = me.name+' - '+me.loc+' - '+me.phone;
+    $('shopAvatar').textContent = (me.shop || 'K').charAt(0).toUpperCase();
+    $('prodCount').textContent = list.length + ' product' + (list.length === 1 ? '' : 's');
+    $('myTableWrap').innerHTML = list.length ? '<div class="bi-table-wrap"><table class="bi-table"><thead><tr>'+
+      '<th>Produce</th><th>Stock</th><th>Price</th><th>Unit cost</th><th>Unit margin</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+
+      list.map(function(p){
+        var uc = unitCostOf(p), mg = p.price - uc;
+        return '<tr><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.qty)+' '+esc(p.unit)+'</td><td>KES '+fmt(p.price)+'</td><td>KES '+fmt(uc)+'</td>'+
+          '<td style="font-weight:700;color:'+(mg<0?'#b91c1c':'#15803d')+'">'+(mg<0?'-':'+')+'KES '+fmt(Math.abs(mg))+'</td><td>'+badge(p)+'</td>'+
+          '<td><div class="td-actions"><button class="btn small alt" data-edit="'+p.id+'" type="button">Edit</button>'+
+          '<button class="btn small danger" data-del="'+p.id+'" type="button">Delete</button>'+
+          '<button class="btn small ghost" data-ask-q="Give me advice on selling my '+esc(p.name)+': pricing, storage and reducing losses." type="button">Ask AI</button></div></td></tr>';
+      }).join('')+'</tbody></table></div>' : '<div class="empty">No products yet. Tap + Add product.</div>';
   }
   function renderOrders(){
     var list = db.orders.filter(function(o){return o.fp===me.phone;}).reverse();
-    $('orderList').innerHTML = list.length ? list.map(function(o){
-      var cls = o.status==='pending' ? 'out' : (o.status==='accepted' ? 'in' : 'gray');
-      var btns = o.status==='pending'
-        ? '<br><button class="btn small" data-acc="'+o.id+'" type="button">Accept</button><button class="btn danger small" data-dec="'+o.id+'" type="button">Decline</button>' : '';
-      return '<div class="order"><b>'+esc(o.qty)+' '+esc(o.unit)+' of '+esc(o.product)+'</b> - KES '+esc(o.qty*o.price)+
-        '<div class="meta">From '+esc(o.buyer)+' ('+esc(o.phone)+')</div><span class="badge '+cls+'">'+esc(o.status)+'</span>'+btns+'</div>';
-    }).join('') : '<div class="empty">No order requests yet.</div>';
+    $('orderCount').textContent = list.length + ' total';
+    $('orderTableWrap').innerHTML = list.length ? '<div class="bi-table-wrap"><table class="bi-table"><thead><tr>'+
+      '<th>Order</th><th>Buyer</th><th>Value</th><th>Status</th><th>Action</th></tr></thead><tbody>'+
+      list.map(function(o){
+        var cls = o.status==='pending' ? 'out' : (o.status==='accepted' ? 'pending-pay' : (o.status==='completed' ? 'in' : 'gray'));
+        var label = o.status==='accepted' ? 'Accepted (reserved)' : (o.status==='completed' ? 'Paid & completed' : (o.status==='cancelled' ? 'Failed (restocked)' : (o.status==='declined' ? 'Declined' : 'New request')));
+        var btns = o.status==='pending'
+          ? '<button class="btn small" data-acc="'+o.id+'" type="button">Accept &amp; reserve</button><button class="btn small danger" data-dec="'+o.id+'" type="button">Decline</button>'
+          : (o.status==='accepted'
+            ? '<button class="btn small" data-done="'+o.id+'" type="button">Mark paid</button><button class="btn small danger" data-fail="'+o.id+'" type="button">Deal failed</button>'
+            : '<span class="meta">&mdash;</span>');
+        return '<tr><td><b>'+esc(o.qty)+' '+esc(o.unit)+' '+esc(o.product)+'</b></td><td>'+esc(o.buyer)+'<div class="meta">'+esc(o.phone)+'</div></td>'+
+          '<td><b>KES '+fmt(o.qty*o.price)+'</b></td><td><span class="badge '+cls+'">'+esc(label)+'</span></td><td><div class="td-actions">'+btns+'</div></td></tr>';
+      }).join('')+'</tbody></table></div>' : '<div class="empty">No order requests yet.</div>';
   }
-  $('orderList').onclick = function(e){
-    var acc = e.target.getAttribute('data-acc'), dec = e.target.getAttribute('data-dec');
-    var id = acc || dec; if(!id) return;
-    var o = db.orders.filter(function(x){return x.id==id;})[0]; if(!o || o.status!=='pending') return;
-    if(acc){
+  $('orderTableWrap').onclick = function(e){
+    var acc = e.target.getAttribute('data-acc'), dec = e.target.getAttribute('data-dec'), done = e.target.getAttribute('data-done'), fail = e.target.getAttribute('data-fail');
+    var id = acc || dec || done || fail; if(!id) return;
+    var o = db.orders.filter(function(x){return x.id==id;})[0]; if(!o) return;
+    if(acc && o.status==='pending'){
       var p = prod(o.pid);
       if(!p || p.qty < o.qty){ msg('Not enough stock','You only have '+(p?p.qty:0)+' left. Update your stock or decline this order.'); return; }
-      p.qty -= o.qty; o.status = 'accepted'; save(); renderMine(); renderOrders(); renderBuy();
-      msg('Order accepted','Contact '+o.buyer+' on '+o.phone+' to arrange delivery or pickup.');
-    } else {
+      p.qty -= o.qty; o.cost = unitCostOf(p); o.status = 'accepted';
+      save(); renderFinance(); renderMine(); renderOrders(); renderBuy();
+      msg('Stock reserved','Contact '+o.buyer+' on '+o.phone+'. Tap "Mark paid" once money is received, or "Deal failed" if it falls through.');
+    } else if(dec && o.status==='pending'){
       ask('Decline order','Decline this order from '+o.buyer+'?', function(){ o.status = 'declined'; save(); renderOrders(); });
+    } else if(done && o.status==='accepted'){
+      o.status = 'completed'; save(); renderFinance(); renderOrders();
+      msg('Payment recorded','KES '+fmt(o.qty*o.price)+' added to your realized sales and net profit.');
+    } else if(fail && o.status==='accepted'){
+      ask('Deal fell through?','Cancel this deal with '+o.buyer+' and return '+o.qty+' '+o.unit+' of '+o.product+' to available stock?', function(){
+        var p = prod(o.pid); if(p) p.qty += o.qty;
+        o.status = 'cancelled'; save(); renderFinance(); renderMine(); renderOrders(); renderBuy();
+        msg('Stock restored', o.qty+' '+o.unit+' of '+o.product+' is back on sale. No revenue was recorded.');
+      });
     }
   };
 
@@ -671,7 +1041,8 @@ body:has(#sellView:not(.hidden)) .ai-section{display:none}
   sel.onchange = function(){
     var other = sel.value==='__other';
     $('pOther').classList.toggle('hidden', !other);
-    if(!other && CROPS[sel.value]){ $('pUnit').value = CROPS[sel.value].unit; $('pPrice').value = CROPS[sel.value].price; }
+    if(!other && CROPS[sel.value]){ $('pUnit').value = CROPS[sel.value].unit; $('pPrice').value = CROPS[sel.value].price; $('pCost').value = CROPS[sel.value].cost; }
+    else if(other){ $('pCost').value = ''; }
   };
   function openModal(p){
     editId = p ? p.id : null;
@@ -679,7 +1050,7 @@ body:has(#sellView:not(.hidden)) .ai-section{display:none}
     if(p){
       if(CROPS[p.name]){ sel.value = p.name; $('pOther').classList.add('hidden'); }
       else { sel.value = '__other'; $('pOther').classList.remove('hidden'); $('pOther').value = p.name; }
-      $('pQty').value = p.qty; $('pUnit').value = p.unit; $('pPrice').value = p.price; $('pDate').value = p.date || '';
+      $('pQty').value = p.qty; $('pUnit').value = p.unit; $('pPrice').value = p.price; $('pCost').value = unitCostOf(p); $('pDate').value = p.date || '';
     } else {
       sel.selectedIndex = 0; $('pOther').classList.add('hidden'); $('pOther').value = '';
       sel.onchange(); $('pQty').value = 1; $('pDate').value = '';
@@ -695,28 +1066,29 @@ body:has(#sellView:not(.hidden)) .ai-section{display:none}
   $('saveBtn').onclick = function(){
     if(saving) return;
     var name = sel.value==='__other' ? $('pOther').value.trim() : sel.value;
-    var qty = parseInt($('pQty').value,10), price = parseFloat($('pPrice').value), unit = $('pUnit').value.trim();
+    var qty = parseInt($('pQty').value,10), price = parseFloat($('pPrice').value), costRaw = parseFloat($('pCost').value), unit = $('pUnit').value.trim();
     if(!name){ msg('Missing name','Please enter the product name.'); return; }
     if(isNaN(qty) || qty<0){ msg('Check quantity','Please enter a valid quantity.'); return; }
     if(isNaN(price) || price<0){ msg('Check price','Please enter a valid price.'); return; }
     if(!unit){ msg('Missing unit','Please enter the unit, for example kg or bag.'); return; }
+    var cost = (!isNaN(costRaw) && costRaw >= 0) ? costRaw : Math.round(price * 0.7);
     saving = true; $('saveBtn').disabled = true;
     var date = qty>0 ? '' : $('pDate').value;
     if(editId){
       var p = prod(editId);
-      if(p){ p.name=name; p.qty=qty; p.unit=unit; p.price=price; p.date=date; }
+      if(p){ p.name=name; p.qty=qty; p.unit=unit; p.price=price; p.cost=cost; p.date=date; }
     } else {
-      db.products.push({id:db.nextId++, fp:me.phone, name:name, qty:qty, unit:unit, price:price, date:date});
+      db.products.push({id:db.nextId++, fp:me.phone, name:name, qty:qty, unit:unit, price:price, cost:cost, date:date});
     }
-    save(); closeModal(); renderMine(); renderBuy();
+    save(); closeModal(); renderFinance(); renderMine(); renderBuy();
   };
 
-  $('myGrid').onclick = function(e){
+  $('myTableWrap').onclick = function(e){
     var ed = e.target.getAttribute('data-edit'), dl = e.target.getAttribute('data-del');
     if(ed){ var p = prod(ed); if(p) openModal(p); }
     if(dl){
       ask('Delete product','Delete this product? This cannot be undone.', function(){
-        db.products = db.products.filter(function(x){return x.id!=dl;}); save(); renderMine(); renderBuy();
+        db.products = db.products.filter(function(x){return x.id!=dl;}); save(); renderFinance(); renderMine(); renderBuy();
       });
     }
   };
@@ -725,6 +1097,7 @@ body:has(#sellView:not(.hidden)) .ai-section{display:none}
   document.addEventListener('keydown', function(e){
     if(e.key!=='Escape') return;
     if(isOpen('dlgOverlay')) closeDlg();
+    else if(isOpen('expOverlay')) closeExp();
     else if(isOpen('orderOverlay')) closeOrder();
     else if(isOpen('loginOverlay')) cancelLogin();
     else if(isOpen('overlay')) closeModal();
@@ -780,7 +1153,7 @@ body:has(#sellView:not(.hidden)) .ai-section{display:none}
    farm tips and rules answer instead, so the demo never crashes.
    The same answer logic can be reused by the SMS / voice server later. */
 (function(){
-  var KEY = 'sokoni_v1';
+  var KEY = 'sokoni_v2';
   var HUMAN = '0700 000 000';
   var AI = { enabled:true, endpoint:'https://shamba-sokoni-ai.agoma7arnold.workers.dev/' };
   var lang = 'en';
