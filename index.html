@@ -318,6 +318,31 @@ table.bi-table tbody tr:hover td { background:#fafcfa; }
 .overlay .modal .row.two { align-items:flex-end; }
 @media (max-width:900px){ .bi-kpis{grid-template-columns:repeat(2,1fr);} .bi-row,.bi-row.even{grid-template-columns:1fr;} }
 @media (max-width:560px){ .bi-kpis{grid-template-columns:1fr;} .bi-topbar,.bi-body{padding-left:14px;padding-right:14px;} .bi-toolbar{width:100%;} .bi-toolbar .btn{flex:1 1 calc(50% - 8px);} }
+
+/* ---- Farm sensors (simulated IoT) ---- */
+.sv-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.sv-card { border:1px solid var(--bd,#e1e7e1); border-radius:12px; padding:12px 14px; background:#fbfcfb; min-width:0; transition:border-color .3s, background .3s; }
+.sv-card.warn { border-color:#f0c36d; background:#fffaf0; }
+.sv-card.bad { border-color:#f1b4b4; background:#fff6f6; }
+.sv-top { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:#5d6b63; }
+.sv-chip { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:#e6f4ea; color:#137333; white-space:nowrap; }
+.sv-card.warn .sv-chip { background:#fef3c7; color:#92400e; }
+.sv-card.bad .sv-chip { background:#fde2e2; color:#b91c1c; }
+.sv-val { font-size:clamp(24px,3vw,30px); font-weight:800; color:#14211a; letter-spacing:-.5px; margin:4px 0 2px; }
+.sv-val small { font-size:14px; font-weight:600; color:#6a786f; margin-left:2px; }
+.sv-card svg { width:100%; height:34px; display:block; }
+.sv-live { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#137333; }
+.sv-live::before { content:""; width:8px; height:8px; border-radius:50%; background:#22a447; animation:svPulse 1.4s infinite; }
+@keyframes svPulse { 50% { opacity:.25; } }
+.sv-sim { font-size:11.5px; font-weight:700; background:#fff3dc; color:#92400e; border-radius:6px; padding:3px 8px; }
+.sv-tools { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.sv-alerts { margin-top:12px; display:grid; gap:6px; }
+.sv-alert { font-size:13.5px; padding:9px 12px; border-radius:8px; background:#f1f7f2; color:#1f3f27; border-left:4px solid #22a447; }
+.sv-alert.warn { background:#fffaf0; color:#7a4a05; border-left-color:#f59e0b; }
+.sv-alert.bad { background:#fff6f6; color:#8f1d1d; border-left-color:#dc2626; }
+@media (max-width:900px){ .sv-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:420px){ .sv-grid{grid-template-columns:1fr;} }
+@media (prefers-reduced-motion:reduce){ .sv-live::before{animation:none;} }
 </style>
 </head>
 <body>
@@ -453,6 +478,21 @@ table.bi-table tbody tr:hover td { background:#fafcfa; }
         <div id="aiPnlBox" class="bi-ai hidden">
           <div class="bi-ai-head"><b>Kilimo Advisor &mdash; financial &amp; risk analysis</b><button id="aiPnlLangBtn" class="btn small alt" type="button">Kiswahili</button></div>
           <div id="aiPnlBody" class="bi-ai-body"></div>
+        </div>
+
+        <div class="bi-panel" id="sensorPanel">
+          <div class="bi-head">
+            <h3>Farm sensors <span class="sv-live">Live</span></h3>
+            <span class="sv-sim" title="Readings are generated in the browser for this demo">Simulated IoT data</span>
+          </div>
+          <div id="sensorGrid" class="sv-grid"></div>
+          <div id="sensorAlerts" class="sv-alerts"></div>
+          <div class="sv-tools">
+            <button id="svIrrigate" class="btn small" type="button">Irrigate now</button>
+            <button id="svDry" class="btn small alt" type="button">Simulate dry spell</button>
+            <button id="svReset" class="btn small alt" type="button">Reset</button>
+            <button id="svAsk" class="btn small ghost" type="button" data-ask-q="My farm sensors show readings. Give me advice: should I irrigate today?">Ask AI about my farm conditions</button>
+          </div>
         </div>
 
         <div class="bi-row">
@@ -917,6 +957,111 @@ table.bi-table tbody tr:hover td { background:#fafcfa; }
     runBrief();
   };
 
+  // ---------- Farm sensors (simulated IoT) ----------
+  var SV = {
+    defs: [
+      { k:'moist', label:'Soil moisture', unit:'%', min:0, max:100 },
+      { k:'temp',  label:'Air temperature', unit:'\u00B0C', min:10, max:40 },
+      { k:'hum',   label:'Humidity', unit:'%', min:20, max:100 },
+      { k:'tank',  label:'Water tank', unit:'%', min:0, max:100 }
+    ],
+    st: null, hist: {}, mode: 'normal', timer: null, built: false
+  };
+  function svReset(){
+    SV.st = { moist:46, temp:24, hum:62, tank:80 }; SV.mode = 'normal';
+    SV.defs.forEach(function(d){ SV.hist[d.k] = []; for(var i = 0; i < 24; i++) SV.hist[d.k].push(SV.st[d.k]); });
+  }
+  function svLevel(k, v){
+    if(k === 'moist') return v < 25 ? ['bad','Too dry'] : (v < 35 ? ['warn','Getting dry'] : (v > 75 ? ['warn','Too wet'] : ['','Good']));
+    if(k === 'temp')  return v > 32 ? ['bad','Heat stress'] : (v > 29 ? ['warn','Warm'] : (v < 12 ? ['warn','Cold'] : ['','Good']));
+    if(k === 'hum')   return v > 85 ? ['bad','Disease risk'] : (v > 75 ? ['warn','High'] : (v < 35 ? ['warn','Very dry air'] : ['','Good']));
+    return v < 15 ? ['bad','Almost empty'] : (v < 30 ? ['warn','Low'] : ['','Good']);
+  }
+  function svClamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function svStep(){
+    var s = SV.st, dry = SV.mode === 'dry', r = function(a){ return (Math.random() - .5) * a; };
+    s.moist = svClamp(s.moist + (dry ? -2.6 : -0.35) + r(1.2), 4, 95);
+    s.temp  = svClamp(s.temp + (dry ? 0.5 : 0) + r(0.7) + (24 - s.temp) * (dry ? 0 : 0.06), 12, 38);
+    s.hum   = svClamp(s.hum + (dry ? -1.8 : 0) + r(2) + (62 - s.hum) * (dry ? 0 : 0.05), 25, 96);
+    s.tank  = svClamp(s.tank - 0.05 + r(0.1), 0, 100);
+    SV.defs.forEach(function(d){ SV.hist[d.k].push(s[d.k]); if(SV.hist[d.k].length > 24) SV.hist[d.k].shift(); });
+  }
+  function svSpark(d){
+    var h = SV.hist[d.k], w = 120, ht = 34, pts = h.map(function(v, i){
+      return (i/(h.length-1)*w).toFixed(1) + ',' + (ht - 3 - (svClamp(v, d.min, d.max) - d.min)/(d.max - d.min)*(ht - 6)).toFixed(1);
+    }).join(' ');
+    return '<svg viewBox="0 0 '+w+' '+ht+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="#14472b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  }
+  function svTextEn(){
+    var s = SV.st; return 'soil moisture '+Math.round(s.moist)+'% ('+svLevel('moist',s.moist)[1].toLowerCase()+'), air temperature '+Math.round(s.temp)+'C, humidity '+Math.round(s.hum)+'%, water tank '+Math.round(s.tank)+'%';
+  }
+  function svAdvice(L){
+    var s = SV.st, o = [];
+    if(L === 'sw'){
+      if(s.moist < 25) o.push('Udongo ni mkavu sana (' + Math.round(s.moist) + '%). Mwagilia leo, asubuhi mapema au jioni.');
+      else if(s.moist < 35) o.push('Udongo unaanza kukauka. Panga kumwagilia leo au kesho.');
+      else if(s.moist > 75) o.push('Udongo una unyevu mwingi. Usimwagilie, hakikisha maji yanatoka.');
+      else o.push('Unyevu wa udongo ni mzuri. Hakuna haja ya kumwagilia sasa.');
+      if(s.temp > 32) o.push('Joto ni kali (' + Math.round(s.temp) + '\u00B0C). Weka matandazo (mulch) na umwagilie nnje ya jua kali.');
+      if(s.hum > 85) o.push('Unyevu hewani ni mwingi. Hatari ya baka (blight); ondoa majani yenye madoa mapema.');
+      if(s.tank < 30) o.push('Tangi la maji linaisha (' + Math.round(s.tank) + '%). Jaza au tumia maji kwa uangalifu.');
+      return o.join('\n') + '\n(Data ya sensa ni ya majaribio.)';
+    }
+    if(s.moist < 25) o.push('Soil is very dry (' + Math.round(s.moist) + '%). Irrigate today, early morning or evening.');
+    else if(s.moist < 35) o.push('Soil is starting to dry out. Plan to irrigate today or tomorrow.');
+    else if(s.moist > 75) o.push('Soil is very wet. Do not irrigate, and make sure water can drain.');
+    else o.push('Soil moisture is good. No need to irrigate right now.');
+    if(s.temp > 32) o.push('It is hot (' + Math.round(s.temp) + '\u00B0C). Mulch the soil and water outside the midday sun.');
+    if(s.hum > 85) o.push('Humidity is high. Blight and fungus risk goes up: remove spotted leaves early and space plants.');
+    if(s.tank < 30) o.push('Water tank is low (' + Math.round(s.tank) + '%). Refill it or ration water.');
+    return o.join('\n') + '\n(Sensor data is simulated for this demo.)';
+  }
+  function svAlerts(){
+    var s = SV.st, a = [];
+    function add(cls, t){ a.push('<div class="sv-alert '+cls+'">'+t+'</div>'); }
+    if(s.moist < 25) add('bad', '<b>Irrigate now:</b> soil moisture is down to ' + Math.round(s.moist) + '%.');
+    else if(s.moist < 35) add('warn', '<b>Soil is drying:</b> plan irrigation soon.');
+    else if(s.moist > 75) add('warn', '<b>Waterlogging risk:</b> hold irrigation and check drainage.');
+    if(s.temp > 32) add('bad', '<b>Heat stress:</b> ' + Math.round(s.temp) + '\u00B0C. Mulch and avoid midday watering.');
+    if(s.hum > 85) add('warn', '<b>Disease risk:</b> high humidity favours blight and fungus.');
+    if(s.tank < 30) add('warn', '<b>Water tank low:</b> ' + Math.round(s.tank) + '% left.');
+    if(!a.length) add('', '<b>All good:</b> conditions are in a healthy range.');
+    return a.join('');
+  }
+  function svRender(){
+    var grid = $('sensorGrid'); if(!grid) return;
+    if(!SV.built){
+      grid.innerHTML = SV.defs.map(function(d){
+        return '<div class="sv-card" id="svc-'+d.k+'"><div class="sv-top"><span>'+d.label+'</span><span class="sv-chip" id="svs-'+d.k+'"></span></div>'+
+               '<div class="sv-val"><span id="svv-'+d.k+'"></span><small>'+d.unit+'</small></div><div id="svp-'+d.k+'"></div></div>';
+      }).join('');
+      SV.built = true;
+    }
+    SV.defs.forEach(function(d){
+      var v = SV.st[d.k], lv = svLevel(d.k, v);
+      $('svc-'+d.k).className = 'sv-card ' + lv[0];
+      $('svs-'+d.k).textContent = lv[1];
+      $('svv-'+d.k).textContent = Math.round(v);
+      $('svp-'+d.k).innerHTML = svSpark(d);
+    });
+    $('sensorAlerts').innerHTML = svAlerts();
+    $('svAsk').setAttribute('data-ask-q', 'My farm sensors show ' + svTextEn() + '. Give me advice: should I irrigate today, and what else should I watch?');
+  }
+  function startSensors(){
+    if(!SV.st) svReset();
+    svRender();
+    if(!SV.timer) SV.timer = setInterval(function(){ if(!me){ stopSensors(); return; } svStep(); svRender(); }, 2500);
+  }
+  function stopSensors(){ if(SV.timer){ clearInterval(SV.timer); SV.timer = null; } }
+  $('svIrrigate').onclick = function(){
+    if(SV.st.tank < 5){ msg('Tank empty','The water tank is almost empty. Reset the demo to refill it.'); return; }
+    SV.mode = 'normal'; SV.st.moist = svClamp(SV.st.moist + 24, 0, 95); SV.st.tank = svClamp(SV.st.tank - 12, 0, 100); svRender();
+  };
+  $('svDry').onclick = function(){ SV.mode = 'dry'; svRender(); };
+  $('svReset').onclick = function(){ svReset(); svRender(); };
+  window.sokoniSensorText = function(){ return (me && SV.st) ? svTextEn() + ' [simulated demo data]' : ''; };
+  window.sokoniSensorAdvice = function(L){ return (me && SV.st) ? svAdvice(L) : ''; };
+
   // ---------- Tabs ----------
   function refreshSell(){
     window.sokoniMe = me;
@@ -924,8 +1069,8 @@ table.bi-table tbody tr:hover td { background:#fafcfa; }
     $('dash').classList.toggle('hidden', !me);
     if(me){
       $('aiPnlBox').classList.add('hidden');
-      renderFinance(); renderMine(); renderOrders();
-    }
+      renderFinance(); renderMine(); renderOrders(); startSensors();
+    } else { stopSensors(); }
   }
   function show(which){
     $('buyView').classList.toggle('hidden', which!=='buy');
@@ -1350,6 +1495,7 @@ table.bi-table tbody tr:hover td { background:#fafcfa; }
   /* offline farm advice: built-in tips for our crops, or the general planting seasons */
   function adviceOffline(q,L){
     var s = T[L], n = norm(q), crop = findCrop(q);
+    if(window.sokoniSensorAdvice && has(n,['sensor','sensors'])){ var sa = window.sokoniSensorAdvice(L); if(sa) return sa; }
     if(crop && KB[crop]) return KB[crop][L]+'\n'+s.ext;
     if(has(n,['plant','planting','season','rains','panda','kupanda','yapandwe','msimu','mvua'])) return s.seasons;
     return s.adviceOff;
@@ -1367,6 +1513,7 @@ table.bi-table tbody tr:hover td { background:#fafcfa; }
     }
     var context = db.products.map(line).join('\n');
     if(me) farm = db.products.filter(function(p){ return p.fp===me.phone; }).map(line).join('\n');
+    if(me && window.sokoniSensorText){ var svt = window.sokoniSensorText(); if(svt) farm += '\nLIVE FARM SENSORS: ' + svt; }
     var payload = { message:q, context:context, lang:L, role:(me?'farmer':'buyer'), farm:farm, history:hist.slice(-6) };
     return fetch(AI.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
