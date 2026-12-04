@@ -8,7 +8,7 @@ Farmers sign in with just a phone number. No email, no password. Buyers browse a
 
 Built for **AI Build Day (GDG on Campus JKUAT)**. Theme: **AI for Agriculture**.
 
-- Live demo: https://arnold-agoma-musungu.github.io/kilimo_connect/
+- Live demo: https://https-arnold-agoma-musungu-github-io-kilimo-connect.primecloud.cloud
 - Team: Arnold Agoma Musungu
 
 ## The problem
